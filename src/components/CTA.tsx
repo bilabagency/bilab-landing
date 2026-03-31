@@ -1,82 +1,78 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Terminal } from "@phosphor-icons/react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 
 export default function CTA() {
   return (
-    <section id="contacto" className="relative border-t border-border py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6">
+    <section id="contacto" className="py-32 md:py-44">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-xl border border-border bg-surface"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="grid gap-12 md:grid-cols-[2fr_1fr] md:items-end md:gap-16"
         >
-          {/* Background grid */}
-          <div className="absolute inset-0 grid-bg opacity-50" />
-          {/* Glow */}
-          <div className="absolute left-1/2 top-0 h-[300px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.04] blur-[100px]" />
+          <div>
+            <p className="mb-6 font-[family-name:var(--font-body)] text-sm font-medium text-muted">
+              Empezar
+            </p>
+            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[0.92] tracking-tight text-fg">
+              Tu competencia
+              <br />
+              ya automatizo.
+              <br />
+              <span className="italic text-gold">Es tu turno.</span>
+            </h2>
+          </div>
 
-          <div className="relative grid gap-10 p-8 md:grid-cols-[1.4fr_1fr] md:items-center md:gap-16 md:p-16">
-            <div>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-lg border border-border bg-base px-3 py-1.5">
-                <Terminal size={12} className="text-gold-dim" />
-                <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-wider text-muted">
-                  DIAGNOSTICO GRATUITO / 30 MIN
-                </span>
-              </div>
+          <div className="flex flex-col gap-6 md:items-end">
+            <a
+              href="#"
+              className="group inline-flex items-center gap-3 rounded-full bg-fg px-8 py-5 font-[family-name:var(--font-display)] text-base font-semibold text-bg transition-all duration-200 hover:bg-fg/85 active:scale-[0.97] active:-translate-y-[1px]"
+            >
+              Agendar llamada gratuita
+              <ArrowUpRight
+                size={18}
+                weight="bold"
+                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+            <p className="font-[family-name:var(--font-body)] text-sm text-muted md:text-right">
+              30 minutos. Sin compromiso.
+              <br />
+              Sin tarjeta. Sin letra chica.
+            </p>
+          </div>
+        </motion.div>
 
-              <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight leading-tight text-cream md:text-5xl">
-                Tu competencia ya
-                <br />
-                automatizo.
-                <br />
-                <span className="text-gold">Es tu turno.</span>
-              </h2>
+        {/* Large decorative rule */}
+        <div className="mt-24 h-px w-full bg-border md:mt-32" />
 
-              <p className="mt-5 max-w-[48ch] font-[family-name:var(--font-body)] text-base leading-relaxed text-muted-light">
-                En 30 minutos mapeamos tu operacion y te mostramos exactamente
-                que se puede automatizar y cuanto vas a recuperar.
+        {/* Bottom stats */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4"
+        >
+          {[
+            { value: "+120", label: "Empresas" },
+            { value: "40h", label: "Ahorro semanal" },
+            { value: "6.2x", label: "ROI promedio" },
+            { value: "97%", label: "Retencion" },
+          ].map((s) => (
+            <div key={s.label}>
+              <p className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-fg md:text-4xl">
+                {s.value}
+              </p>
+              <p className="mt-2 font-[family-name:var(--font-body)] text-sm text-muted">
+                {s.label}
               </p>
             </div>
-
-            <div className="flex flex-col gap-4">
-              {/* Terminal-style CTA */}
-              <a
-                href="#"
-                className="group flex items-center justify-between rounded-lg border border-gold/25 bg-gold/[0.06] px-6 py-4 transition-all duration-200 hover:border-gold/40 hover:bg-gold/[0.1] active:scale-[0.98] active:-translate-y-[1px]"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="font-[family-name:var(--font-mono)] text-sm text-gold-dim">
-                    $
-                  </span>
-                  <span className="font-[family-name:var(--font-mono)] text-sm font-medium text-gold">
-                    bilab init --diagnostico
-                  </span>
-                </div>
-                <ArrowRight
-                  size={14}
-                  weight="bold"
-                  className="text-gold-dim transition-transform duration-200 group-hover:translate-x-1"
-                />
-              </a>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-border-subtle bg-base px-4 py-3 text-center">
-                  <p className="font-[family-name:var(--font-mono)] text-[10px] text-muted">
-                    SIN TARJETA
-                  </p>
-                </div>
-                <div className="rounded-lg border border-border-subtle bg-base px-4 py-3 text-center">
-                  <p className="font-[family-name:var(--font-mono)] text-[10px] text-muted">
-                    SIN PERMANENCIA
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </motion.div>
       </div>
     </section>

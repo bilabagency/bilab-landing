@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "bi·lab | Automatizacion empresarial de precision",
+  title: "bi·lab | Automatizacion empresarial",
   description:
-    "Ingenieria de automatizacion para empresas. Eliminamos friccion operativa, conectamos sistemas y liberamos +40 horas semanales.",
+    "Ingenieria de automatizacion para empresas. Eliminamos friccion operativa y liberamos +40 horas semanales.",
 };
 
 export default function RootLayout({

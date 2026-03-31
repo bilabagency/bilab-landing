@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   GitBranch,
   Robot,
@@ -13,149 +14,106 @@ import {
 const services = [
   {
     icon: GitBranch,
-    tag: "WORKFLOWS",
+    number: "01",
     title: "Flujos automaticos",
     description:
-      "Workflows que conectan tus herramientas y eliminan tareas manuales de la operacion diaria.",
-    stat: "340+ flujos desplegados",
+      "Workflows que conectan herramientas y eliminan tareas manuales. Disenados para tu operacion, no genericos.",
   },
   {
     icon: Robot,
-    tag: "IA",
-    title: "Agentes inteligentes",
+    number: "02",
+    title: "Agentes con IA",
     description:
-      "Agentes que responden consultas, clasifican datos y toman decisiones operativas sin intervencion.",
-    stat: "97.2% precision",
+      "Asistentes que clasifican datos, responden consultas y toman decisiones operativas de forma autonoma.",
   },
   {
     icon: Database,
-    tag: "DATA",
-    title: "Datos centralizados",
+    number: "03",
+    title: "Datos unificados",
     description:
-      "Informacion dispersa unificada en un solo lugar con dashboards en tiempo real.",
-    stat: "Latencia < 20ms",
+      "Informacion dispersa centralizada con dashboards en tiempo real. Una sola fuente de verdad.",
   },
   {
     icon: Plugs,
-    tag: "API",
-    title: "Integraciones custom",
+    number: "04",
+    title: "Integraciones",
     description:
-      "Conectamos cualquier plataforma: CRM, facturacion, logistica, comunicacion.",
-    stat: "200+ conectores",
+      "CRM, facturacion, logistica, comunicacion. Si tiene API, lo conectamos. Sin limites de plataforma.",
   },
   {
     icon: EnvelopeSimple,
-    tag: "COMMS",
+    number: "05",
     title: "Comunicacion auto",
     description:
       "Emails, notificaciones y seguimientos que se disparan solos en el momento exacto.",
-    stat: "98.7% delivery rate",
   },
   {
     icon: ChartLineUp,
-    tag: "ANALYTICS",
-    title: "Reportes automaticos",
+    number: "06",
+    title: "Reportes vivos",
     description:
-      "Reportes que se generan y envian solos. Tu equipo lee insights, no arma planillas.",
-    stat: "Generacion en < 3s",
+      "Se generan y envian solos. Tu equipo deja de armar planillas y empieza a leer insights.",
   },
 ];
 
 export default function Services() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const x = useTransform(scrollYProgress, [0, 1], ["5%", "-15%"]);
+
   return (
-    <section id="servicios" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6">
-        {/* Header */}
-        <div className="mb-16 grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-end">
-          <div>
-            <p className="mb-3 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.2em] text-gold-dim">
-              // CAPACIDADES
-            </p>
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight leading-tight text-cream md:text-5xl">
-              Stack completo de
-              <br />
-              automatizacion.
-            </h2>
-          </div>
-          <p className="max-w-[50ch] font-[family-name:var(--font-body)] text-base leading-relaxed text-muted-light md:text-right">
-            Cada modulo esta disenado para operar de forma independiente o como
-            parte de un sistema integrado. Sin dependencias, sin fricciones.
+    <section id="servicios" className="py-32 md:py-44">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        {/* Header - massive left-aligned */}
+        <div className="mb-20 grid gap-8 md:mb-28 md:grid-cols-[2fr_1fr] md:items-end">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-fg">
+            Automatizamos
+            <br />
+            cada capa de
+            <br />
+            tu operacion.
+          </h2>
+          <p className="font-[family-name:var(--font-body)] text-base leading-relaxed text-muted-dark md:text-right">
+            Seis capacidades modulares. Operan independiente o como sistema
+            integrado.
           </p>
         </div>
+      </div>
 
-        {/* Grid - asymmetric 2fr 1fr 1fr pattern */}
-        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border">
-          {/* Row 1 */}
-          <div className="grid md:grid-cols-[2fr_1fr_1fr]">
-            {services.slice(0, 3).map((s, i) => (
-              <motion.div
-                key={s.tag}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex flex-col justify-between bg-surface p-6 transition-colors duration-300 hover:bg-surface-raised md:p-8"
-              >
-                <div>
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-base">
-                      <s.icon size={16} className="text-muted transition-colors duration-300 group-hover:text-gold" />
-                    </div>
-                    <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] text-muted">
-                      {s.tag}
-                    </span>
-                  </div>
-                  <h3 className="mb-2 font-[family-name:var(--font-display)] text-base font-semibold text-cream">
-                    {s.title}
-                  </h3>
-                  <p className="font-[family-name:var(--font-body)] text-sm leading-relaxed text-muted">
-                    {s.description}
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-border-subtle pt-4">
-                  <span className="font-[family-name:var(--font-mono)] text-[11px] text-gold-dim">
-                    {s.stat}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          {/* Row 2 */}
-          <div className="grid md:grid-cols-[1fr_1fr_2fr]">
-            {services.slice(3, 6).map((s, i) => (
-              <motion.div
-                key={s.tag}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: (i + 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex flex-col justify-between bg-surface p-6 transition-colors duration-300 hover:bg-surface-raised md:p-8"
-              >
-                <div>
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-base">
-                      <s.icon size={16} className="text-muted transition-colors duration-300 group-hover:text-gold" />
-                    </div>
-                    <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] text-muted">
-                      {s.tag}
-                    </span>
-                  </div>
-                  <h3 className="mb-2 font-[family-name:var(--font-display)] text-base font-semibold text-cream">
-                    {s.title}
-                  </h3>
-                  <p className="font-[family-name:var(--font-body)] text-sm leading-relaxed text-muted">
-                    {s.description}
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-border-subtle pt-4">
-                  <span className="font-[family-name:var(--font-mono)] text-[11px] text-gold-dim">
-                    {s.stat}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+      {/* Horizontal scroll strip */}
+      <div ref={containerRef} className="overflow-hidden">
+        <motion.div style={{ x }} className="flex gap-6 px-6 md:gap-8 md:px-10">
+          {services.map((s, i) => (
+            <motion.div
+              key={s.number}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="group w-[320px] shrink-0 md:w-[380px]"
+            >
+              <div className="mb-5 flex items-center justify-between">
+                <span className="font-[family-name:var(--font-body)] text-xs font-medium text-muted">
+                  {s.number}
+                </span>
+                <s.icon
+                  size={20}
+                  className="text-muted transition-colors duration-300 group-hover:text-gold"
+                />
+              </div>
+              <div className="h-px w-full bg-border transition-colors duration-500 group-hover:bg-gold" />
+              <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-fg">
+                {s.title}
+              </h3>
+              <p className="mt-3 font-[family-name:var(--font-body)] text-sm leading-relaxed text-muted-dark">
+                {s.description}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

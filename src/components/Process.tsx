@@ -1,122 +1,81 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  MagnifyingGlass,
-  PencilSimpleLine,
-  Rocket,
-  Headset,
-} from "@phosphor-icons/react";
 
 const steps = [
   {
     number: "01",
-    icon: MagnifyingGlass,
     title: "Diagnostico",
     description:
-      "Mapeamos tu operacion, detectamos cuellos de botella y cuantificamos el costo de cada proceso manual.",
-    duration: "WEEK 1",
-    output: "Reporte de oportunidades + estimacion de ahorro",
+      "Mapeamos tu operacion actual. Detectamos cuellos de botella. Cuantificamos el costo de cada proceso manual.",
+    duration: "1 semana",
   },
   {
     number: "02",
-    icon: PencilSimpleLine,
     title: "Arquitectura",
     description:
-      "Disenamos los flujos, elegimos el stack de herramientas y definimos integraciones, reglas y triggers.",
-    duration: "WEEK 2-3",
-    output: "Blueprint tecnico + timeline de implementacion",
+      "Disenamos los flujos automatizados. Elegimos herramientas. Definimos integraciones, reglas y triggers.",
+    duration: "2 semanas",
   },
   {
     number: "03",
-    icon: Rocket,
-    title: "Deploy",
+    title: "Implementacion",
     description:
       "Construimos, testeamos y desplegamos. Tu equipo empieza a operar con el nuevo sistema.",
-    duration: "WEEK 3-5",
-    output: "Sistema en produccion + metricas de validacion",
+    duration: "2 semanas",
   },
   {
     number: "04",
-    icon: Headset,
-    title: "Iteracion",
+    title: "Evolucion",
     description:
-      "Monitoreamos, optimizamos y escalamos. Si tu negocio cambia, las automatizaciones evolucionan.",
-    duration: "ONGOING",
-    output: "Reports mensuales + ajustes proactivos",
+      "Monitoreamos. Optimizamos. Escalamos. Si tu negocio cambia, las automatizaciones cambian con vos.",
+    duration: "Continuo",
   },
 ];
 
 export default function Process() {
   return (
-    <section id="proceso" className="relative border-t border-border py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6">
-        <div className="mb-16 max-w-2xl">
-          <p className="mb-3 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.2em] text-gold-dim">
-            // PROTOCOLO DE EJECUCION
+    <section id="proceso" className="py-32 md:py-44">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="mb-20 md:mb-28 md:pl-[20vw]">
+          <p className="mb-4 font-[family-name:var(--font-body)] text-sm font-medium text-muted">
+            Metodo
           </p>
-          <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight leading-tight text-cream md:text-5xl">
-            De diagnostico a
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-fg">
+            Cuatro fases.
             <br />
-            produccion en semanas.
+            Cero improvisacion.
           </h2>
         </div>
 
-        <div className="relative">
-          {/* Vertical line connector */}
-          <div className="absolute left-[19px] top-0 hidden h-full w-px bg-gradient-to-b from-border via-gold-dim/20 to-border md:block" />
+        <div className="space-y-0">
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.number}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="group grid gap-6 border-t border-border py-10 md:grid-cols-[100px_1fr_2fr_120px] md:items-baseline md:gap-10 md:py-14"
+            >
+              <span className="font-[family-name:var(--font-display)] text-4xl font-bold text-border transition-colors duration-500 group-hover:text-gold md:text-5xl">
+                {step.number}
+              </span>
 
-          <div className="space-y-2">
-            {steps.map((step, i) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: 0.4,
-                  delay: i * 0.1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="group grid gap-6 rounded-xl border border-border-subtle bg-surface/50 p-6 transition-colors duration-300 hover:border-border hover:bg-surface md:grid-cols-[40px_1fr_1.5fr] md:items-start md:gap-8 md:p-8"
-              >
-                {/* Step indicator */}
-                <div className="flex items-center gap-4 md:flex-col md:gap-2">
-                  <div className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-base font-[family-name:var(--font-mono)] text-xs font-semibold text-gold transition-colors duration-300 group-hover:border-gold/30">
-                    {step.number}
-                  </div>
-                  <span className="font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] text-muted md:hidden">
-                    {step.duration}
-                  </span>
-                </div>
+              <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-fg md:text-3xl">
+                {step.title}
+              </h3>
 
-                {/* Content */}
-                <div>
-                  <div className="mb-1 flex items-center gap-3">
-                    <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-cream">
-                      {step.title}
-                    </h3>
-                    <span className="hidden font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] text-muted md:inline">
-                      {step.duration}
-                    </span>
-                  </div>
-                  <p className="font-[family-name:var(--font-body)] text-sm leading-relaxed text-muted">
-                    {step.description}
-                  </p>
-                </div>
+              <p className="max-w-[45ch] font-[family-name:var(--font-body)] text-base leading-relaxed text-muted-dark">
+                {step.description}
+              </p>
 
-                {/* Output */}
-                <div className="rounded-lg border border-border-subtle bg-base px-4 py-3">
-                  <p className="mb-1 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.15em] text-muted">
-                    OUTPUT
-                  </p>
-                  <p className="font-[family-name:var(--font-body)] text-sm text-cream/70">
-                    {step.output}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+              <span className="font-[family-name:var(--font-body)] text-sm text-muted md:text-right">
+                {step.duration}
+              </span>
+            </motion.div>
+          ))}
+          <div className="border-t border-border" />
         </div>
       </div>
     </section>
